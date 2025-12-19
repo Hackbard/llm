@@ -1,0 +1,26 @@
+Aufgabe
+Implementiere in PHP einen kleinen HTTP-Service mit folgendender API:
+GET /quote?id=123
+Die API soll:
+• Ein Chuck-Norris-Zitat von https://api.chucknorris.io/ laden.
+• Das Zitat lokal speichern (persistieren).
+• Bei erneuten Aufrufen derselben id keinen neuen Remote-Call ausführen.
+• Einmalig ein Katzenbild von https://api.thecatapi.com/v1/images/search laden; die dort
+gelieferte Bild-URL im Response zurückgeben (und zu dieser id speichern).
+• Zitat + Katzenbild-URL gemeinsam im Response zurückgeben.
+API-Details
+Request:
+Endpoint: GET /quote
+Parameter: id (Pflicht)
+Verhalten beim ersten Aufruf
+Beim ersten Aufruf einer bestimmten id:
+• Zitat laden
+• Katzenbild-URL über https://api.thecatapi.com/v1/images/search laden
+• Daten (Quote + Katzenbild-URL) lokal zu dieser id speichern
+• Response zurückgeben
+Verhalten bei weiteren Aufrufen
+Bei erneuten Aufrufen derselben id dürfen keine neuen Remote-Calls stattfinden. Die lokal
+gespeicherten Daten (Quote + Katzenbild-URL) sollen direkt zurückgegeben werden.
+Technische Anforderungen
+• Die Lösung muss in PHP geschrieben werden.
+* Sie muss mit Laravel umgesetzt sein
